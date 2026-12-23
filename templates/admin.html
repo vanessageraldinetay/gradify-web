@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Gradify admin{% endblock %}
+{% block body_class %}app-page{% endblock %}
+{% block content %}
+<aside class="side">
+  <a class="brand" href="#overview"><img src="/icon.svg" alt="" width="40" height="40"><span>Gradify</span></a>
+  <nav id="nav" aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#student">Students <b></b></a>
+    <a href="#lecturer">Lecturers <b></b></a>
+    <a href="#course_presentation">Courses <b></b></a>
+    <a href="#enrollment">Enrollments <b></b></a>
+    <a href="#assessment_result">Results <b></b></a>
+  </nav>
+  <div class="side-foot">
+    <button class="link" id="theme" type="button">Dark mode</button>
+    <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="link">Log out {{ username }}</button></form>
+  </div>
+</aside>
+<main id="view" tabindex="-1"><p class="loading">Loading records</p></main>
+<dialog id="editor"><form id="editor-form" novalidate></form></dialog>
+<dialog id="confirm" class="small"><form method="dialog">
+  <h2>Delete this record?</h2><p id="confirm-text"></p>
+  <div class="actions"><button class="btn" value="no">Keep it</button><button class="btn danger" value="yes">Delete</button></div>
+</form></dialog>
+{% endblock %}
+{% block scripts %}
+<script id="schema" type="application/json">{{ tables|tojson }}</script>
+<script src="/admin.js"></script>
+{% endblock %}

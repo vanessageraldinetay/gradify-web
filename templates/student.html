@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}My Gradify{% endblock %}
+{% block body_class %}student-page{% endblock %}
+{% block content %}
+<header class="top">
+  <a class="brand" href="/student"><img src="/icon.svg" alt="" width="40" height="40"><span>Gradify</span></a>
+  <button class="link" id="theme" type="button">Dark mode</button>
+  <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Log out</button></form>
+</header>
+<main id="view"><p class="loading">Loading your record</p></main>
+{% endblock %}
+{% block scripts %}<script src="/student.js"></script>{% endblock %}

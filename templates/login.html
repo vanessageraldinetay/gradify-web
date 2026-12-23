@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Log in to Gradify{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block content %}
+<div class="scene" id="scene" aria-hidden="true">
+  <div class="drift" data-depth="18" style="left:7%;top:12%;--tilt:-11deg;--c:var(--teal)"><div class="mini-stamp"><b>AAA</b><i>2013J</i></div></div>
+  <div class="drift" data-depth="34" style="left:16%;top:64%;--tilt:8deg;--c:var(--sun)"><div class="mini-stamp"><b>CCC</b><i>2014J</i></div></div>
+  <div class="drift" data-depth="26" style="right:9%;top:10%;--tilt:9deg;--c:var(--orange)"><div class="mini-stamp"><b>BBB</b><i>2013B</i></div></div>
+  <div class="drift" data-depth="14" style="right:17%;top:67%;--tilt:-7deg;--c:var(--pink)"><div class="mini-stamp"><b>GGG</b><i>2014B</i></div></div>
+  <div class="drift" data-depth="42" style="right:3%;top:42%;--tilt:14deg;--c:var(--teal)"><div class="mini-stamp"><b>FFF</b><i>2014B</i></div></div>
+  <div class="drift" data-depth="38" style="left:2%;top:40%;--tilt:-16deg;--c:var(--orange)"><div class="mini-stamp"><b>DDD</b><i>2013J</i></div></div>
+</div>
+<main class="login-wrap">
+  <div class="stamp-shadow{% if error %} shake{% endif %}">
+    <div class="stamp login-card">
+      <img src="/icon.svg" alt="" width="76" height="76">
+      <h1>Gradify</h1>
+      <p>Courses, enrollments and results in one place.</p>
+      <form method="post" action="/login" id="login-form">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>Username
+          <input name="username" value="{{ username }}" autocomplete="username" required {% if not username %}autofocus{% endif %}>
+        </label>
+        <label>Password
+          <span class="password">
+            <input name="password" id="password" type="password" autocomplete="current-password" required {% if username %}autofocus{% endif %}>
+            <button type="button" id="peek" aria-pressed="false">Show</button>
+          </span>
+        </label>
+        {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+        <button class="btn primary wide">Log in</button>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/login.js"></script>{% endblock %}
